@@ -93,58 +93,56 @@ class _TimeTableScreenState extends ConsumerState<TimeTableScreen>
             ? null
             : DayTabBar(controller: _dayTabController, weeks: state.weeks),
       ),
-      body: Center(
-        child: Row(
-          children: [
-            if (state.timeSlots.isNotEmpty)
-              TimeColumn(
-                scrollController: _timeController,
-                timeSlots: state.timeSlots,
-              ),
-            Expanded(
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: state.zones.map((e) {
-                    final controller = _zoneControllers[e.id];
-                    return Column(
-                      children: [
-                        ZoneHeader(zone: e),
-                        Expanded(
-                          child: SizedBox(
-                            width: AppConstant.slotWidth,
-                            height:
-                                state.timeSlots.length * AppConstant.slotHeight,
-                            child: ListView.builder(
-                              controller: controller,
-                              physics: const AlwaysScrollableScrollPhysics(),
-                              itemCount: state.timeSlots.length,
-                              itemBuilder: (context, index) {
-                                final slot = state.timeSlots[index];
-                                final event = state.getEventsByZoneTimeSlot(
-                                  slot.name,
-                                  e.id,
+      body: Row(
+        children: [
+          if (state.timeSlots.isNotEmpty)
+            TimeColumn(
+              scrollController: _timeController,
+              timeSlots: state.timeSlots,
+            ),
+          Expanded(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: state.zones.map((e) {
+                  final controller = _zoneControllers[e.id];
+                  return Column(
+                    children: [
+                      ZoneHeader(zone: e),
+                      Expanded(
+                        child: SizedBox(
+                          width: AppConstant.slotWidth,
+                          height:
+                              state.timeSlots.length * AppConstant.slotHeight,
+                          child: ListView.builder(
+                            controller: controller,
+                            physics: const AlwaysScrollableScrollPhysics(),
+                            itemCount: state.timeSlots.length,
+                            itemBuilder: (context, index) {
+                              final slot = state.timeSlots[index];
+                              final event = state.getEventsByZoneTimeSlot(
+                                slot.name,
+                                e.id,
+                              );
+
+                              if (event == null) {
+                                return SizedBox(
+                                  height: AppConstant.slotHeight,
                                 );
+                              }
 
-                                if (event == null) {
-                                  return SizedBox(
-                                    height: AppConstant.slotHeight,
-                                  );
-                                }
-
-                                return EventCard(item: event);
-                              },
-                            ),
+                              return EventCard(item: event);
+                            },
                           ),
                         ),
-                      ],
-                    );
-                  }).toList(),
-                ),
+                      ),
+                    ],
+                  );
+                }).toList(),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

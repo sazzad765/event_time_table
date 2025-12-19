@@ -15,39 +15,36 @@ class TimeColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      controller: scrollController,
-      child: Column(
-        children: [
-          SizedBox(
-            height: 35,
-            width: 35,
-            child: ColoredBox(color: Colors.white),
-          ),
-          for (var timeSlot in timeSlots)
-            Container(
-              width: 35,
-              color: Colors.white,
-              height: AppConstant.slotHeight,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.end,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  Expanded(
-                    child: Align(
-                      alignment: AlignmentGeometry.topCenter,
-                      child: RotatedBox(
-                        quarterTurns: 3,
-                        child: Text(timeSlot.name.format('HH:mm')),
-                      ),
+    return Container(
+      color: Colors.white,
+      width: 35,
+      child: ListView.builder(
+        padding: EdgeInsets.only(top: 35),
+        controller: scrollController,
+        itemCount: timeSlots.length,
+        itemBuilder: (context, index) {
+          final item = timeSlots[index];
+          return SizedBox(
+            height: AppConstant.slotHeight,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                Expanded(
+                  child: Align(
+                    alignment: AlignmentGeometry.topCenter,
+                    child: RotatedBox(
+                      quarterTurns: 3,
+                      child: Text(item.name.format('HH:mm')),
                     ),
                   ),
-                  Text('_'),
-                ],
-              ),
+                ),
+                Text('_'),
+              ],
             ),
-        ],
+          );
+        },
       ),
     );
   }
