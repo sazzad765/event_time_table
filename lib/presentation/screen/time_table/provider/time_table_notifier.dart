@@ -5,7 +5,6 @@ import 'package:event_time_table/domain/usecase/event_time_table/get_zones_useca
 import 'package:event_time_table/domain/usecase/event_time_table/set_bookmark_usecase.dart';
 import 'package:event_time_table/injection_container.dart';
 import 'package:event_time_table/presentation/screen/time_table/provider/time_table_state.dart';
-import 'package:event_time_table/presentation/widget/custom_toast.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'time_table_notifier.g.dart';

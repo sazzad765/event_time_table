@@ -25,7 +25,7 @@ class AppColorsSchemes {
 
     onSurfaceVariant: AppColors.textSecondary,
     outline: AppColors.outline,
-    shadow: Colors.black.withOpacity(0.1),
+    shadow: Colors.black.withValues(alpha: 0.1),
     inverseSurface: AppColors.darkBackground,
     onInverseSurface: AppColors.textLight,
   );
@@ -53,7 +53,7 @@ class AppColorsSchemes {
 
     onSurfaceVariant: AppColors.textSecondary,
     outline: Colors.grey.shade600,
-    shadow: Colors.black.withOpacity(0.3),
+    shadow: Colors.black.withValues(alpha: 0.3),
     inverseSurface: AppColors.background,
     onInverseSurface: AppColors.textPrimary,
   );

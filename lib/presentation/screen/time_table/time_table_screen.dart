@@ -2,7 +2,7 @@ import 'package:auto_route/annotations.dart';
 import 'package:event_time_table/presentation/screen/time_table/provider/time_table_notifier.dart';
 import 'package:event_time_table/presentation/screen/time_table/widget/day_tab_bar.dart';
 import 'package:event_time_table/presentation/screen/time_table/widget/event_card.dart';
-import 'package:event_time_table/presentation/screen/time_table/widget/time_column.dart';
+import 'package:event_time_table/presentation/screen/time_table/widget/time_slot_column.dart';
 import 'package:event_time_table/presentation/screen/time_table/widget/zone_header.dart';
 import 'package:event_time_table/presentation/utils/constant/app_constant.dart';
 import 'package:flutter/material.dart';
@@ -96,7 +96,7 @@ class _TimeTableScreenState extends ConsumerState<TimeTableScreen>
       body: Row(
         children: [
           if (state.timeSlots.isNotEmpty)
-            TimeColumn(
+            TimeSlotColumn(
               scrollController: _timeController,
               timeSlots: state.timeSlots,
             ),
@@ -126,9 +126,7 @@ class _TimeTableScreenState extends ConsumerState<TimeTableScreen>
                               );
 
                               if (event == null) {
-                                return SizedBox(
-                                  height: AppConstant.slotHeight,
-                                );
+                                return SizedBox(height: AppConstant.slotHeight);
                               }
 
                               return EventCard(item: event);

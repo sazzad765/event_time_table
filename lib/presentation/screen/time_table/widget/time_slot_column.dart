@@ -3,11 +3,11 @@ import 'package:event_time_table/presentation/utils/constant/app_constant.dart';
 import 'package:event_time_table/presentation/utils/extension/date_extension.dart';
 import 'package:flutter/material.dart';
 
-class TimeColumn extends StatelessWidget {
+class TimeSlotColumn extends StatelessWidget {
   final ScrollController scrollController;
   final List<TimeSlot> timeSlots;
 
-  const TimeColumn({
+  const TimeSlotColumn({
     super.key,
     required this.scrollController,
     required this.timeSlots,
